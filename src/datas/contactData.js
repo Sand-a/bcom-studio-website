@@ -1,7 +1,7 @@
 // Copy and options for the "Let's Connect" contact section.
 
 export const contactData = {
-  eyebrow: 'Got an idea?',
+  eyebrow: 'Got an idea',
   titleLines: ['Let’s create', 'your story', 'together and', 'let it become.'],
   text: 'Tell us a little about your project and we’ll get back to you shortly.',
   emailLabel: 'Prefer email?',

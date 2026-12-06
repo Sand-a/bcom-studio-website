@@ -10,7 +10,7 @@ export const heroData = {
     after: ', helping meaningful ideas become brands with clarity, creativity and impact.',
   },
   cta: { label: 'Our services', target: 'services' },
-  badgeText: 'Reshape ✱ Connect ✱ Become ✱ ',
+  badgeText: '\u00A0Reshape ✱ Connect ✱ Become ✱ ',
 };
 
 export const marqueeItems = ['Branding', 'Websites', 'Public Relations', 'Social Media', 'Strategy'];
