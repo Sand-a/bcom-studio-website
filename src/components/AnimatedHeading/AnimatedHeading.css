@@ -1,0 +1,31 @@
+/* Each line is a mask; the inner text slides up into it */
+.animated-heading__line {
+  display: block;
+  overflow: hidden;
+  /* small padding so the mask never crops the letters */
+  padding-block: 0.04em;
+  margin-block: -0.04em;
+}
+
+.animated-heading__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Lime marker behind a highlighted word */
+.animated-heading__highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.animated-heading__marker {
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.08em;
+  height: 0.38em;
+  background-color: var(--color-lime);
+  transform-origin: left center;
+}

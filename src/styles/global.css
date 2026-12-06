@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Global styles — fonts, reset and shared helpers
+   ========================================================================== */
+
+@import './variables.css';
+
+/* ---------- Fonts (self-hosted in /public/fonts) ---------- */
+@font-face {
+  font-family: 'Anton';
+  src: url('/fonts/Anton-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-Variable.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-VariableItalic.ttf') format('truetype');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-on-light);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background-color: var(--color-lime);
+  color: var(--color-navy);
+}
+
+/* Navy focus ring on light backgrounds, lime on dark ones */
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
+.section--dark :focus-visible {
+  outline-color: var(--color-lime);
+}
+
+/* ---------- Shared helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-padding);
+}
+
+.section--dark {
+  background-color: var(--color-navy);
+  color: var(--text-on-dark);
+}
+
+.section--grey {
+  background-color: var(--color-grey);
+  color: var(--text-on-light);
+}
+
+.section--light {
+  background-color: var(--color-white);
+  color: var(--text-on-light);
+}
+
+/* Small uppercase label above section titles */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-2xs);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.section--dark .eyebrow {
+  color: var(--color-lime);
+}
+
+/* Bold uppercase heading style shared by section titles */
+.heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+.heading--xl {
+  font-size: var(--fs-h2);
+}
+
+.heading--lg {
+  font-size: var(--fs-h3);
+}
+
+/* ---------- Desktop consistency (1024px and up) ----------
+   Reference: the "What we do" section.
+   Tablet and mobile keep their own sizes. */
+@media (min-width: 1024px) {
+  /* All eyebrow labels: 20px */
+  .eyebrow {
+    font-size: 1.25rem;
+  }
+
+  /* All section titles (not the hero): same size as "What we do" */
+  .section-title {
+    font-size: calc(var(--fs-h2) * 0.85);
+  }
+
+  /* No full stop at the end of headings */
+  .heading-stop {
+    display: none;
+  }
+}
+
+.text-lime {
+  color: var(--color-lime);
+}
+
+/* Visually hidden but readable by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-sm);
+  z-index: 200;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lime);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

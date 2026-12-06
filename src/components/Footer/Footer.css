@@ -1,0 +1,153 @@
+.footer {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: var(--space-lg);
+  background-color: var(--color-navy);
+  color: var(--text-on-dark);
+  overflow: hidden;
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-lime);
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-xl);
+}
+
+.footer__logo {
+  width: clamp(9rem, 18vw, 15rem);
+  height: auto;
+}
+
+.footer__tagline {
+  margin-top: var(--space-sm);
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.footer__label {
+  color: var(--color-lime);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: calc(var(--fs-h4) * 0.8);
+  font-weight: 400;
+  /* Same thin bar and hover highlight as the Contact section email */
+  background-image: linear-gradient(var(--color-lime), var(--color-lime));
+  background-size: 100% 0.1em;
+  background-position: left 85%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+
+.footer__email:hover {
+  color: var(--color-navy);
+  background-size: 100% 100%;
+}
+
+.footer__socials {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.footer__social {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-on-dark);
+  border-radius: 50%;
+  font-size: 1.3rem;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.footer__social:hover {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-navy);
+}
+
+/* Giant slogan across the full width */
+.footer__slogan {
+  display: flex;
+  align-items: center;
+  gap: 0.12em;
+  margin-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-heading);
+  /* Sized so the slogan (about 7.2em wide) always fills the container width */
+  font-size: calc((min(100vw, var(--container-max)) - 2 * var(--gutter)) / 12);
+  line-height: 0.85;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.footer__asterisk {
+  display: inline-flex;
+  color: var(--color-lime);
+  font-size: 0.5em;
+  animation: footer-spin 12s linear infinite;
+}
+
+.footer__asterisk .icon {
+  stroke-width: 3;
+}
+
+@keyframes footer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line-on-dark);
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-small);
+}
+
+.footer__credit {
+  color: var(--color-lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__top-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--text-on-dark);
+  font-size: var(--fs-small);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.footer__top-button:hover {
+  color: var(--color-lime);
+}

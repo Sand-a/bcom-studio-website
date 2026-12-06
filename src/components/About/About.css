@@ -1,0 +1,86 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+/* Each title line ("Branding + PR.") always stays on one line.
+   On desktop the grid widens the title column slightly when needed. */
+.about__title .animated-heading__line {
+  white-space: nowrap;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 38rem;
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-body-lg);
+}
+
+.about__lead {
+  color: var(--text-on-dark);
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+}
+
+.about__lead strong {
+  color: var(--color-lime);
+  font-weight: 700;
+}
+
+/* Key figures */
+.about__stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: clamp(4rem, 9vw, 8rem);
+  border-top: 1px solid var(--line-on-dark);
+}
+
+.about__stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--line-on-dark);
+}
+
+.about__stat-value {
+  min-width: 2.2em;
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.9;
+  color: var(--color-lime);
+}
+
+.about__stat-label {
+  max-width: 16rem;
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-small);
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+  }
+
+  .about__stats {
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--line-on-dark);
+  }
+
+  .about__stat {
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg) var(--space-md) var(--space-lg) 0;
+    border-bottom: none;
+  }
+
+  .about__stat + .about__stat {
+    padding-left: var(--space-lg);
+    border-left: 1px solid var(--line-on-dark);
+  }
+}

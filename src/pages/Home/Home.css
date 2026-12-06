@@ -1,0 +1,4 @@
+/* The marquee already adds space above "What we do" */
+.home .marquee + .about {
+  padding-top: clamp(3rem, 7vw, 6rem);
+}

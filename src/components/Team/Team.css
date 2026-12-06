@@ -1,0 +1,161 @@
+/* The photo starts at the very top of the section */
+.section.team {
+  padding-top: 0;
+}
+
+.team__hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(36rem, 100vh);
+  min-height: max(36rem, 100svh);
+  overflow: hidden;
+  background-color: var(--color-navy);
+  color: var(--text-on-dark);
+}
+
+.team__header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-lg);
+  align-items: end;
+  padding-block: var(--space-xl) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.team__title {
+  font-size: clamp(4rem, 13vw, 12rem);
+}
+
+.team__intro {
+  max-width: 30rem;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Full-width background photo */
+.team__figure {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Navy shade at the bottom keeps the white text readable */
+.team__figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 16, 26, 0.92) 0%,
+    rgba(0, 16, 26, 0.65) 30%,
+    rgba(0, 16, 26, 0) 62%
+  );
+}
+
+.team__figure img {
+  position: absolute;
+  top: -8%;
+  left: 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  object-position: 77% center;
+}
+
+.team__content {
+  display: grid;
+  gap: var(--space-xl);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.team__story {
+  font-size: var(--fs-body-lg);
+  line-height: 1.65;
+}
+
+.team__founder {
+  padding-top: var(--space-md);
+  border-top: 1.5px solid var(--color-navy);
+}
+
+.team__name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.team__role {
+  display: inline-block;
+  margin-block: var(--space-sm);
+  padding: 0.35em 0.9em;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lime);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.team__bio {
+  color: var(--text-on-light-muted);
+}
+
+.team__closing {
+  max-width: 62rem;
+  margin-top: clamp(4rem, 9vw, 7rem);
+  color: var(--text-on-light-muted);
+  font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.team__closing strong {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .team__content {
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: var(--space-lg);
+  }
+
+  .team__story {
+    padding-right: var(--space-lg);
+  }
+}
+
+/* Desktop: text stacked top-left, clear of the founders on the right.
+   Tablet and mobile keep the text stacked at the bottom of the photo. */
+@media (min-width: 1024px) {
+  .team__hero {
+    align-items: flex-start;
+  }
+
+  .team__header {
+    padding-top: calc(var(--header-height) + var(--space-xl));
+  }
+
+  .team__intro {
+    max-width: min(30rem, 40vw);
+  }
+
+  /* Navy shade on the left instead of the bottom */
+  .team__figure::after {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 16, 26, 0.9) 0%,
+      rgba(0, 16, 26, 0.72) 35%,
+      rgba(0, 16, 26, 0) 60%
+    );
+  }
+
+  .team__figure img {
+    object-position: center;
+  }
+}

@@ -1,0 +1,40 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    height var(--duration-base) var(--ease-out);
+}
+
+.header--scrolled {
+  --header-height: 4.25rem;
+  background-color: rgba(0, 16, 26, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.header--hidden {
+  transform: translateY(-100%);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.header__logo img {
+  width: clamp(4.5rem, 7vw, 5.75rem);
+  height: auto;
+}
+
+/* Focus ring stays visible on the navy bar */
+.header--scrolled :focus-visible {
+  outline-color: var(--color-lime);
+}

@@ -1,0 +1,141 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: #f4f5f7;
+  color: var(--text-on-light);
+}
+
+/* Background image */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+}
+
+/* Soft white wash at the top keeps the heading crisp */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 55%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--header-height) + var(--space-xl));
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+
+  /* One fluid size drives the heading and the intro text.
+     - Small screens: "From idea" (about 4em wide) fills ~95% of the width.
+     - Large screens: capped at 151.8px (9.4875rem). */
+  --hero-title-size: min(9.4875rem, calc((100vw - 2 * var(--gutter)) / 4.2));
+}
+
+.hero__title {
+  /* The lime marker is sized in em, so it scales with the heading */
+  font-size: var(--hero-title-size);
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+}
+
+.hero__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  flex: 1; /* takes the free space beside the badge, so the text isn't squeezed */
+}
+
+/* Intro text scales with the heading (never below 17px). Its width is set in em,
+   so the line breaks stay the same as the text grows or shrinks. */
+.hero__intro p {
+  max-width: 31.6em;
+  font-size: max(1.0625rem, var(--hero-title-size) * 0.136);
+  line-height: 1.55;
+}
+
+.hero__intro strong {
+  font-weight: 700;
+}
+
+/* Rotating circular badge */
+.hero__badge {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(7.5rem, 11vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--color-navy);
+  color: var(--color-lime);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.hero__badge:hover {
+  transform: scale(1.06);
+}
+
+.hero__badge-text {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: hero-spin 18s linear infinite;
+}
+
+.hero__badge-text text {
+  fill: currentColor;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero__badge-icon {
+  display: inline-flex;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  color: var(--color-white);
+}
+
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Badge sits beside the "Our services" button, vertically centred on it */
+  .hero__badge {
+    position: absolute;
+    right: var(--gutter);
+    bottom: calc(clamp(2.5rem, 6vw, 4.5rem) - 1.125rem);
+    width: 5.5rem;
+  }
+}

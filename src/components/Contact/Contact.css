@@ -1,0 +1,62 @@
+.contact__grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.contact__title {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+}
+
+.contact__text {
+  max-width: 26rem;
+  margin-top: var(--space-lg);
+  color: var(--text-on-light-muted);
+  font-size: var(--fs-body-lg);
+}
+
+.contact__email-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin-top: var(--space-lg);
+}
+
+.contact__email-label {
+  color: var(--text-on-light-muted);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  width: fit-content;
+ font-size: calc(var(--fs-h4) * 0.8);
+  font-weight: 500;
+  background-image: linear-gradient(var(--color-lime), var(--color-lime));
+  background-size: 100% 0.35em;
+  background-position: left 85%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+
+.contact__email:hover {
+  background-size: 100% 100%;
+}
+
+.contact__form-wrapper {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  /* border-radius: var(--radius-md);
+  background-color: var(--color-grey-light); */
+}
+
+@media (min-width: 1000px) {
+  .contact__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+}

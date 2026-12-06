@@ -1,0 +1,82 @@
+.audience__grid {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.audience__list-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.audience__list {
+  border-top: 1.5px solid var(--color-navy);
+}
+
+.audience__item {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  padding-block: clamp(1.1rem, 2.4vw, 1.6rem);
+  border-bottom: 1px solid var(--line-on-light);
+  font-size: var(--fs-body-lg);
+  font-weight: 500;
+  line-height: 1.4;
+  transition: padding-left var(--duration-base) var(--ease-out);
+}
+
+.audience__item:hover {
+  padding-left: var(--space-xs);
+}
+
+.audience__check {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--color-navy);
+  color: var(--color-lime);
+  font-size: 1.1rem;
+}
+
+.audience__check .icon {
+  stroke-width: 2.5;
+}
+
+/* Closing call to action card */
+.audience__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: var(--radius-md);
+  background-color: var(--color-navy);
+  color: var(--text-on-dark);
+}
+
+.audience__cta :focus-visible {
+  outline-color: var(--color-lime);
+}
+
+.audience__cta-text {
+  max-width: 18ch;
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .audience__grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: var(--space-2xl);
+  }
+}

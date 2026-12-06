@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Design tokens — bcom Studio
+   Every color, font, size and spacing value used on the site lives here.
+   ========================================================================== */
+
+:root {
+  /* Brand colors */
+  --color-lime: #d3ff56;
+  --color-navy: #00101a;
+  --color-grey: #cccac5;
+  --color-white: #ffffff;
+
+  /* Supporting tones (derived from the brand palette) */
+  --color-navy-soft: #0b1d28;
+  --color-grey-light: #e4e2de;
+  --color-error: #ff6b5a;
+  --color-error-dark: #b3261e;
+
+  /* Text on dark / light backgrounds */
+  --text-on-dark: var(--color-white);
+  --text-on-dark-muted: rgba(255, 255, 255, 0.68);
+  --text-on-light: var(--color-navy);
+  --text-on-light-muted: rgba(0, 16, 26, 0.68);
+
+  /* Lines */
+  --line-on-dark: rgba(255, 255, 255, 0.16);
+  --line-on-light: rgba(0, 16, 26, 0.16);
+
+  /* Fonts */
+  --font-heading: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale (fluid) */
+  --fs-display: clamp(4.25rem, 20vw, 15.5rem);
+  --fs-h2: clamp(3rem, 8vw, 7.5rem);
+  --fs-h3: clamp(2rem, 4.2vw, 3.75rem);
+  --fs-h4: clamp(1.5rem, 2.2vw, 2rem);
+  --fs-lead: clamp(1.25rem, 2vw, 1.75rem);
+  --fs-body-lg: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.8125rem;
+
+  --lh-heading: 0.9;
+  --lh-body: 1.6;
+  --tracking-label: 0.14em;
+
+  /* Spacing scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --container-max: 90rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-padding: clamp(5rem, 11vw, 10rem);
+  --header-height: 5rem;
+
+  /* Shapes */
+  --radius-sm: 0.5rem;
+  --radius-md: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.25s;
+  --duration-base: 0.45s;
+}
