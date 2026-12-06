@@ -149,7 +149,7 @@ ol {
   font-weight: 400;
   line-height: var(--lh-heading);
   text-transform: uppercase;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.025em;
 }
 
 .heading--xl {

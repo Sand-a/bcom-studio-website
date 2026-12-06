@@ -41,13 +41,13 @@
 .about__stat {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-xs);
   padding-block: var(--space-md);
   border-bottom: 1px solid var(--line-on-dark);
 }
 
 .about__stat-value {
-  min-width: 2.2em;
+  min-width: 1.5em;
   font-family: var(--font-heading);
   font-size: clamp(3.5rem, 7vw, 6.5rem);
   line-height: 0.9;

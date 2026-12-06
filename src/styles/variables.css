@@ -39,11 +39,11 @@
   --fs-body-lg: clamp(1.0625rem, 1.2vw, 1.1875rem);
   --fs-body: 1rem;
   --fs-small: 0.875rem;
-  --fs-label: 0.8125rem;
+  --fs-label: 1rem;
 
   --lh-heading: 0.9;
   --lh-body: 1.6;
-  --tracking-label: 0.14em;
+  --tracking-label: 0.05em;
 
   /* Spacing scale */
   --space-2xs: 0.25rem;
