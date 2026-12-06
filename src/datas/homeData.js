@@ -25,7 +25,7 @@ export const aboutData = {
   },
   paragraphs: [
     'We make sure every brand we build has a clear identity and is well positioned to grow with confidence and visibility.',
-    'We work with entrepreneurs, founders, startups and small businesses who want to build something real — ideas that need direction, differentiation and momentum, whether you’re just starting or ready to evolve.',
+    'We work with entrepreneurs, founders, startups and small businesses who want to build something real: ideas that need direction, differentiation and momentum, whether you’re just starting or ready to evolve.',
   ],
   stats: [
     { value: '15+', label: 'Years of experience in design, branding & communication' },

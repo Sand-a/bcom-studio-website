@@ -56,6 +56,14 @@ function Hero() {
           className="hero__title"
           onMount
         />
+        {/* change title cut in mobile */}
+        <AnimatedHeading
+  as="h1"
+  lines={['From', 'idea to', 'brand.']}
+  highlight="brand."
+  className="hero__title hero__title--mobile"
+  onMount
+/>
 
         <div className="hero__bottom">
           <motion.div

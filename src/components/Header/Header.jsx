@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import ConnectButton from '../ConnectButton/ConnectButton';
 import logoBlack from '../../assets/logos/bcom-logo-black.svg';
-import logoWhite from '../../assets/logos/bcom-logo-white.svg';
+// import logoWhite from '../../assets/logos/bcom-logo-white.svg';
 import './Header.css';
 
 function Header() {
@@ -42,7 +42,8 @@ function Header() {
     <header className={classes}>
       <div className="container header__inner">
         <Link to="/" className="header__logo" aria-label="bcom Studio — home" onClick={handleLogoClick}>
-          <img src={isScrolled ? logoWhite : logoBlack} alt="" width="92" height="40" />
+          {/* <img src={isScrolled ? logoWhite : logoBlack} alt="" width="92" height="40" /> */}
+           <img src={logoBlack} alt="" width="92" height="40" />
         </Link>
 
         <ConnectButton />

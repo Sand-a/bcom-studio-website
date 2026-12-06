@@ -40,7 +40,7 @@
 
 .about__stat {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-md);
   padding-block: var(--space-md);
   border-bottom: 1px solid var(--line-on-dark);
@@ -55,7 +55,7 @@
 }
 
 .about__stat-label {
-  max-width: 16rem;
+  max-width: none;
   color: var(--text-on-dark-muted);
   font-size: var(--fs-small);
   letter-spacing: 0.02em;
@@ -74,6 +74,7 @@
 
   .about__stat {
     flex-direction: column;
+    align-items: baseline;
     gap: var(--space-sm);
     padding: var(--space-lg) var(--space-md) var(--space-lg) 0;
     border-bottom: none;
@@ -83,4 +84,7 @@
     padding-left: var(--space-lg);
     border-left: 1px solid var(--line-on-dark);
   }
+  .about__stat-label {
+  max-width: 16rem;
+}
 }

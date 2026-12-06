@@ -139,3 +139,18 @@
     width: 5.5rem;
   }
 }
+/* change title cut in mobile */
+.hero__title--mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hero__title:not(.hero__title--mobile) {
+    display: none;
+  }
+
+  .hero__title--mobile {
+    display: block;
+    font-size: calc((100vw - 2 * var(--gutter)) / 4.2);
+  }
+}

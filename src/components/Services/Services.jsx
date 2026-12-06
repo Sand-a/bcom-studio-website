@@ -7,8 +7,7 @@ import { services, servicesIntro } from '../../datas/servicesData';
 import './Services.css';
 
 function Services() {
-  // First service is open by default; clicking an open one closes it
-  const [openId, setOpenId] = useState(services[0].id);
+const [openId, setOpenId] = useState(null);
 
   const toggle = (id) => setOpenId((current) => (current === id ? null : id));
 

@@ -12,15 +12,15 @@
 }
 
 .header--scrolled {
-  --header-height: 4.25rem;
-  background-color: rgba(0, 16, 26, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  --header-height: 5.5rem;
+  background-color: rgb(255, 255, 255,0.80);
+  /* backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); */
 }
 
-.header--hidden {
+/* .header--hidden {
   transform: translateY(-100%);
-}
+} */
 
 .header__inner {
   display: flex;
