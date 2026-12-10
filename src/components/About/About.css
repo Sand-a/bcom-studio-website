@@ -88,3 +88,10 @@
   max-width: 16rem;
 }
 }
+
+/* Tablet only: section heading 20% larger */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .about .about__title {
+    font-size: calc(var(--fs-h2) * 1.2);
+  }
+}

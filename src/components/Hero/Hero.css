@@ -78,11 +78,11 @@
   font-weight: 700;
 }
 
-/* Desktop: intro one step up (×1.2) like the other intro paragraphs */
+/* Desktop: intro scaled like the other intro paragraphs */
 @media (min-width: 1024px) {
   .hero__intro p {
-    font-size: calc(max(1.0625rem, var(--hero-title-size) * 0.136) * var(--fs-step));
-    max-width: calc(31.6em / var(--fs-step)); /* same line length as before */
+    font-size: calc(max(1.0625rem, var(--hero-title-size) * 0.136) * var(--fs-text-step));
+    max-width: calc(31.6em / var(--fs-text-step)); /* same line length as before */
   }
 }
 
@@ -150,6 +150,17 @@
 /* change title cut in mobile */
 .hero__title--mobile {
   display: none;
+}
+
+/* Tablet: same three-line title as mobile, at the current tablet size */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .hero__title:not(.hero__title--mobile) {
+    display: none;
+  }
+
+  .hero__title--mobile {
+    display: block;
+  }
 }
 
 @media (max-width: 640px) {

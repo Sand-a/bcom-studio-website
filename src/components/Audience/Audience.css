@@ -80,3 +80,10 @@
     gap: var(--space-2xl);
   }
 }
+
+/* Tablet only: section heading 20% larger */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .audience .section-title {
+    font-size: calc(var(--fs-h2) * 1.2);
+  }
+}

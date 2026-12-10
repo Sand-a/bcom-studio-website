@@ -71,17 +71,19 @@
   --duration-base: 0.45s;
 }
 
-/* Desktop: text sizes for readability. Body text, intros, labels and
-   subheadings all sit one step (×1.2) above their earlier desktop sizes,
-   so the proportions between them stay the same. Main headings unchanged. */
+/* Desktop text sizes.
+   --fs-step (×1.2): labels and subheadings, one step above the base scale.
+   --fs-text-step (×1.2 × 0.75 = ×0.9): body text and intros, scaled together
+   so their proportions stay the same (body text ≈ 18px on a 1366px screen). */
 @media (min-width: 1024px) {
   :root {
     --fs-step: 1.2;
+    --fs-text-step: calc(var(--fs-step) * 0.75);
 
-    --fs-small: calc(1rem * var(--fs-step));
-    --fs-body: calc(1.1875rem * var(--fs-step));
-    --fs-body-lg: calc(clamp(1.1875rem, 1.45vw, 1.375rem) * var(--fs-step));
-    --fs-lead: calc(clamp(1.25rem, 2vw, 1.75rem) * var(--fs-step));
+    --fs-small: calc(1rem * var(--fs-text-step));
+    --fs-body: calc(1.1875rem * var(--fs-text-step));
+    --fs-body-lg: calc(clamp(1.1875rem, 1.45vw, 1.375rem) * var(--fs-text-step));
+    --fs-lead: calc(clamp(1.25rem, 2vw, 1.75rem) * var(--fs-text-step));
     --fs-label: calc(1rem * var(--fs-step));
     --fs-h4: calc(clamp(1.5rem, 2.2vw, 2rem) * var(--fs-step));
   }
