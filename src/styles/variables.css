@@ -70,3 +70,14 @@
   --duration-fast: 0.25s;
   --duration-base: 0.45s;
 }
+
+/* Desktop: body text one step up the scale for readability
+   (small → body, body → body-lg, body-lg → a fluid step that always
+   stays below the lead size, so intros remain the larger text) */
+@media (min-width: 1024px) {
+  :root {
+    --fs-small: 1rem;
+    --fs-body: 1.1875rem;
+    --fs-body-lg: clamp(1.1875rem, 1.45vw, 1.375rem);
+  }
+}

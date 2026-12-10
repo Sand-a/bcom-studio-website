@@ -18,7 +18,7 @@
 
 .service-item__number {
   color: var(--text-on-dark-muted);
-  font-size: var(--fs-small);
+  font-size: 0.875rem; /* fixed label size: not part of the body text scale */
   font-weight: 600;
   letter-spacing: 0.1em;
   transition: color var(--duration-base) var(--ease-out);

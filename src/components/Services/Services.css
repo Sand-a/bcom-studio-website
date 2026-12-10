@@ -9,6 +9,18 @@
   align-items: flex-start;
 }
 
+/* "Reshape / Connect / Become": 20% larger than the shared section title
+   at every screen size (two classes so it overrides the shared size) */
+.services .services__title {
+  font-size: calc(var(--fs-h2) * 1.2);
+}
+
+@media (min-width: 1024px) {
+  .services .services__title {
+    font-size: calc(var(--fs-h2) * 0.85 * 1.2);
+  }
+}
+
 .services__text {
   max-width: 26rem;
   margin-block: var(--space-lg);

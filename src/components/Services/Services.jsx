@@ -21,7 +21,7 @@ const [openId, setOpenId] = useState(null);
           <AnimatedHeading
             id="services-title"
             lines={servicesIntro.titleLines}
-            className="heading--xl section-title"
+            className="heading--xl section-title services__title"
             accentLast
           />
           <Reveal as="p" className="services__text" delay={0.2}>

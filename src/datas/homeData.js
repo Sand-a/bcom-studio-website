@@ -56,6 +56,8 @@ export const teamData = {
       bio: 'Raya brings deep expertise in public relations and strategic communication, having led media strategies and brand narratives for global and regional brands across the MENA region. Her focus lies in message development, media visibility and building meaningful connections between brands and their audiences.',
     },
   ],
+  moreLabel: 'More about Sandrine and Raya',
+  closeLabel: 'Close',
   closing: {
     highlight: 'Together, we combine design and communication.',
     text: ' Our goal is to help entrepreneurs and startups turn ideas into brands and let their businesses grow with purpose.',

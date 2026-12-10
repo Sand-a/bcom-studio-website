@@ -1,6 +1,7 @@
-/* The photo starts at the very top of the section */
+/* The photo starts at the very top of the section; the founders panel
+   brings its own spacing, so there is no extra space when it is closed */
 .section.team {
-  padding-top: 0;
+  padding-block: 0;
 }
 
 .team__hero {
@@ -27,11 +28,52 @@
   font-size: clamp(4rem, 13vw, 12rem);
 }
 
-.team__intro {
+/* Intro + story follow the "What we do" hierarchy:
+   large white lead, then smaller muted body text */
+.team__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
   max-width: 30rem;
+}
+
+.team__intro {
   font-size: var(--fs-lead);
   font-weight: 500;
   line-height: 1.35;
+}
+
+.team__story {
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-body-lg);
+  line-height: 1.6;
+}
+
+/* Plain underlined text link ("Learn more…" and "Close") */
+.team__link {
+  padding: 0;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-thickness var(--duration-fast) var(--ease-out);
+}
+
+.team__link:hover {
+  color: var(--color-lime);
+  text-decoration-thickness: 2px;
+}
+
+.team__link--close {
+  margin-top: var(--space-xl);
+}
+
+.team__link--close:hover {
+  color: var(--color-navy);
 }
 
 /* Full-width background photo */
@@ -41,17 +83,12 @@
   overflow: hidden;
 }
 
-/* Navy shade at the bottom keeps the white text readable */
+
+/* Shade over the photo (colours set per screen size below) */
 .team__figure::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    0deg,
-    rgba(0, 16, 26, 0.92) 0%,
-    rgba(0, 16, 26, 0.65) 30%,
-    rgba(0, 16, 26, 0) 62%
-  );
 }
 
 .team__figure img {
@@ -64,15 +101,22 @@
   object-position: 77% center;
 }
 
+/* Collapsible founders panel */
+.team__panel {
+  overflow: hidden;
+}
+
+.team__panel-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: var(--section-padding);
+}
+
 .team__content {
   display: grid;
   gap: var(--space-xl);
-  margin-top: clamp(3rem, 6vw, 5rem);
-}
-
-.team__story {
-  font-size: var(--fs-body-lg);
-  line-height: 1.65;
+  width: 100%;
 }
 
 .team__founder {
@@ -88,12 +132,15 @@
   text-transform: uppercase;
 }
 
+/* Lime marker behind the lower part of the text, like "brand." in the hero */
 .team__role {
   display: inline-block;
   margin-block: var(--space-sm);
-  padding: 0.35em 0.9em;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-lime);
+  padding-inline: 0.2em;
+  background-image: linear-gradient(var(--color-lime), var(--color-lime));
+  background-repeat: no-repeat;
+  background-size: 100% 0.55em;
+  background-position: left 70%;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -121,37 +168,88 @@
 
 @media (min-width: 900px) {
   .team__content {
-    grid-template-columns: 1.15fr 1fr 1fr;
-    gap: var(--space-lg);
-  }
-
-  .team__story {
-    padding-right: var(--space-lg);
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
   }
 }
 
-/* Desktop: text stacked top-left, clear of the founders on the right.
-   Tablet and mobile keep the text stacked at the bottom of the photo. */
+/* Tablet & mobile: label and heading at the top over the window, paragraphs
+   lower down under the founders' faces (continuing onto navy if longer) */
+@media (max-width: 1023px) {
+  .team__hero {
+    --team-photo-height: max(36rem, 100svh);
+
+    display: block;
+    min-height: var(--team-photo-height);
+  }
+
+  .team__figure {
+    bottom: auto;
+    height: var(--team-photo-height);
+  }
+
+
+  /* Subtle shade: a touch at the top for the heading, none over the faces,
+     light under the paragraphs, blending into navy at the very bottom */
+  .team__figure::after {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 16, 26, 0.25) 0%,
+      rgba(0, 16, 26, 0) 25%,
+      rgba(0, 16, 26, 0) 50%,
+      rgba(0, 16, 26, 0.3) 70%,
+      rgba(0, 16, 26, 0.45) 90%,
+      rgb(0, 16, 26) 100%
+    );
+  }
+
+  /* Row 1: heading at the top; row 2: paragraphs from 60% of the photo */
+  .team__header {
+    --team-top: calc(var(--header-height) + var(--space-sm));
+
+    grid-template-rows: calc(var(--team-photo-height) * 0.6 - var(--team-top)) auto;
+    gap: 0;
+    align-items: start;
+    padding-top: var(--team-top);
+  }
+}
+
+/* Desktop: label and heading at the top, paragraphs and link at the bottom,
+   both on the left, clear of the founders on the right */
 @media (min-width: 1024px) {
   .team__hero {
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .team__header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-xl);
     padding-top: calc(var(--header-height) + var(--space-xl));
   }
 
-  .team__intro {
+  .team__text {
     max-width: min(30rem, 40vw);
   }
 
-  /* Navy shade on the left instead of the bottom */
+  /* "Our story" and "The team": 30% larger than the shared desktop sizes */
+  .team .eyebrow {
+    font-size: calc(1.25rem * 1.3);
+  }
+
+  .team .team__title {
+    font-size: calc(var(--fs-h2) * 0.85 * 1.3);
+  }
+
+  /* Subtle shade on the left, behind the text only */
   .team__figure::after {
     background: linear-gradient(
       90deg,
-      rgba(0, 16, 26, 0.9) 0%,
-      rgba(0, 16, 26, 0.72) 35%,
-      rgba(0, 16, 26, 0) 60%
+      rgba(0, 16, 26, 0.4) 0%,
+      rgba(0, 16, 26, 0.2) 30%,
+      rgba(0, 16, 26, 0) 50%
     );
   }
 
