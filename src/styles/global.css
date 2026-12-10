@@ -163,10 +163,10 @@ ol {
 /* ---------- Desktop consistency (1024px and up) ----------
    Reference: the "What we do" section.
    Tablet and mobile keep their own sizes. */
-@media (min-width: 1024px) {
-  /* All eyebrow labels: 20px, one step up (×1.2) */
+@media (min-width: 1024px) and (orientation: landscape) {
+  /* All eyebrow labels: 18px */
   .eyebrow {
-    font-size: calc(1.25rem * var(--fs-step));
+    font-size: 1.125rem;
   }
 
   /* All section titles (not the hero): same size as "What we do" */

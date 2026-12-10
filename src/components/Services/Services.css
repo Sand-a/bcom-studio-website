@@ -22,9 +22,10 @@
   }
 }
 
-@media (min-width: 1024px) {
+/* Desktop: 102px */
+@media (min-width: 1024px) and (orientation: landscape) {
   .services .services__title {
-    font-size: calc(var(--fs-h2) * 0.85 * 1.2);
+    font-size: 6.375rem;
   }
 }
 
@@ -54,7 +55,8 @@
 }
 
 /* Tablet only: section heading 20% larger */
-@media (min-width: 641px) and (max-width: 1023px) {
+@media (min-width: 641px) and (max-width: 1023px),
+  (min-width: 641px) and (max-width: 1366px) and (orientation: portrait) {
   .services .services__title {
     font-size: calc(var(--fs-h2) * 1.2 * 1.2);
   }

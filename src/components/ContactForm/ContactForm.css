@@ -181,3 +181,10 @@
   border-color: var(--color-navy);
   box-shadow: none;
 }
+
+/* Desktop: form labels 18px */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .contact-form__field label {
+    font-size: 1.125rem;
+  }
+}

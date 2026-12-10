@@ -114,13 +114,23 @@
   }
 }
 
-/* Desktop: service names and numbers one step up (×1.2) */
-@media (min-width: 1024px) {
+/* Desktop: service names 80px on large screens (×80/72 of the base size);
+   their number and +/- icon are scaled by the same proportion */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .service-item {
+    --service-scale: calc(80 / 72);
+  }
+
   .service-item__number {
-    font-size: calc(0.875rem * var(--fs-step));
+    font-size: calc(0.875rem * var(--service-scale));
   }
 
   .service-item__name {
-    font-size: calc(clamp(2.25rem, 5.5vw, 4.5rem) * var(--fs-step));
+    font-size: calc(clamp(2.25rem, 5.5vw, 4.5rem) * var(--service-scale));
+  }
+
+  .service-item__icon {
+    width: calc(clamp(2.75rem, 4vw, 3.5rem) * 80 / 86.4);
+    font-size: calc(1.35rem * 80 / 86.4);
   }
 }

@@ -82,7 +82,8 @@
 }
 
 /* Tablet only: section heading 20% larger */
-@media (min-width: 641px) and (max-width: 1023px) {
+@media (min-width: 641px) and (max-width: 1023px),
+  (min-width: 641px) and (max-width: 1366px) and (orientation: portrait) {
   .audience .section-title {
     font-size: calc(var(--fs-h2) * 1.2);
   }

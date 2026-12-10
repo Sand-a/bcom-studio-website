@@ -72,18 +72,18 @@
 }
 
 /* Desktop text sizes.
+   Body text 18px, intros 22px.
    --fs-step (×1.2): labels and subheadings, one step above the base scale.
-   --fs-text-step (×1.2 × 0.75 = ×0.9): body text and intros, scaled together
-   so their proportions stay the same (body text ≈ 18px on a 1366px screen). */
-@media (min-width: 1024px) {
+   --fs-text-step (×0.9): small labels and the hero intro. */
+@media (min-width: 1024px) and (orientation: landscape) {
   :root {
     --fs-step: 1.2;
     --fs-text-step: calc(var(--fs-step) * 0.75);
 
     --fs-small: calc(1rem * var(--fs-text-step));
-    --fs-body: calc(1.1875rem * var(--fs-text-step));
-    --fs-body-lg: calc(clamp(1.1875rem, 1.45vw, 1.375rem) * var(--fs-text-step));
-    --fs-lead: calc(clamp(1.25rem, 2vw, 1.75rem) * var(--fs-text-step));
+    --fs-body: 1.125rem;
+    --fs-body-lg: 1.125rem;
+    --fs-lead: 1.375rem;
     --fs-label: calc(1rem * var(--fs-step));
     --fs-h4: calc(clamp(1.5rem, 2.2vw, 2rem) * var(--fs-step));
   }

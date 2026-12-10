@@ -162,3 +162,15 @@
 .footer__top-button:hover {
   color: var(--color-lime);
 }
+
+/* Desktop: email 26px; "Become a brand" 102px (the asterisk is 0.5em,
+   so it shrinks in proportion) */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .footer__slogan {
+    font-size: 6.375rem;
+  }
+
+  .footer__email {
+    font-size: 1.625rem;
+  }
+}

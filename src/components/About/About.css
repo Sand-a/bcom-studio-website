@@ -90,8 +90,16 @@
 }
 
 /* Tablet only: section heading 20% larger */
-@media (min-width: 641px) and (max-width: 1023px) {
+@media (min-width: 641px) and (max-width: 1023px),
+  (min-width: 641px) and (max-width: 1366px) and (orientation: portrait) {
   .about .about__title {
     font-size: calc(var(--fs-h2) * 1.2);
+  }
+}
+
+/* Desktop: section title 96px */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .about .about__title {
+    font-size: 6rem;
   }
 }
