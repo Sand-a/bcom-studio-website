@@ -113,3 +113,14 @@
     padding-left: calc(2ch + clamp(1rem, 3vw, 2.5rem));
   }
 }
+
+/* Desktop: service names and numbers one step up (×1.2) */
+@media (min-width: 1024px) {
+  .service-item__number {
+    font-size: calc(0.875rem * var(--fs-step));
+  }
+
+  .service-item__name {
+    font-size: calc(clamp(2.25rem, 5.5vw, 4.5rem) * var(--fs-step));
+  }
+}

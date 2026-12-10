@@ -164,9 +164,9 @@ ol {
    Reference: the "What we do" section.
    Tablet and mobile keep their own sizes. */
 @media (min-width: 1024px) {
-  /* All eyebrow labels: 20px */
+  /* All eyebrow labels: 20px, one step up (×1.2) */
   .eyebrow {
-    font-size: 1.25rem;
+    font-size: calc(1.25rem * var(--fs-step));
   }
 
   /* All section titles (not the hero): same size as "What we do" */

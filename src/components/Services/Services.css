@@ -15,6 +15,13 @@
   font-size: calc(var(--fs-h2) * 1.2);
 }
 
+/* Mobile only: a further 20% larger */
+@media (max-width: 640px) {
+  .services .services__title {
+    font-size: calc(var(--fs-h2) * 1.2 * 1.2);
+  }
+}
+
 @media (min-width: 1024px) {
   .services .services__title {
     font-size: calc(var(--fs-h2) * 0.85 * 1.2);

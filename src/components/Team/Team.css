@@ -236,11 +236,16 @@
 
   /* "Our story" and "The team": 30% larger than the shared desktop sizes */
   .team .eyebrow {
-    font-size: calc(1.25rem * 1.3);
+    font-size: calc(1.25rem * var(--fs-step) * 1.3);
   }
 
   .team .team__title {
     font-size: calc(var(--fs-h2) * 0.85 * 1.3);
+  }
+
+  /* Role titles: one step up like the rest of the desktop text */
+  .team__role {
+    font-size: calc(0.75rem * var(--fs-step));
   }
 
   /* Subtle shade on the left, behind the text only */

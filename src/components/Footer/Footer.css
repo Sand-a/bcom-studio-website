@@ -104,6 +104,13 @@
   white-space: nowrap;
 }
 
+/* Mobile only: "Become a brand" 20% larger */
+@media (max-width: 640px) {
+  .footer__slogan {
+    font-size: calc((min(100vw, var(--container-max)) - 2 * var(--gutter)) / 12 * 1.2);
+  }
+}
+
 .footer__asterisk {
   display: inline-flex;
   color: var(--color-lime);
