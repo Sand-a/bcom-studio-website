@@ -118,7 +118,7 @@
 .footer__asterisk {
   display: inline-flex;
   color: var(--color-lime);
-  font-size: 0.5em;
+  font-size: 0.8em;
   animation: footer-spin 12s linear infinite;
 }
 
