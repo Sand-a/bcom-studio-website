@@ -18,6 +18,10 @@
   gap: var(--space-xl);
 }
 
+.footer__logo-link {
+  display: inline-block;
+}
+
 .footer__logo {
   width: clamp(9rem, 18vw, 15rem);
   height: auto;

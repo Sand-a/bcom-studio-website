@@ -38,7 +38,7 @@ export const teamData = {
   eyebrow: 'Our story',
   title: 'The team',
   intro:
-    'bcom was founded by Sandrine Anid & Raya Nasr, childhood friends who found their way back to each other in London.',
+    'bcom was founded by Raya Nasr and Sandrine Anid, childhood friends who found their way back to each other in London.',
   story:
     'We bring over 15 years of experience in design, branding and communication, shaped by our multicultural backgrounds and years of living in various countries. This allows us to understand different perspectives, move easily across cultures and connect in a genuine way.',
   image: {
@@ -46,17 +46,17 @@ export const teamData = {
   },
   founders: [
     {
-      name: 'Sandrine Anid',
-      role: 'Co-founder · Design & Digital',
-      bio: 'Sandrine’s background spans international advertising and digital communication, where she has shaped meaningful visual identities and built online presence through websites and social media. Her strength lies in blending art direction, design, illustration and thoughtful digital experience.',
-    },
-    {
       name: 'Raya Nasr',
       role: 'Co-founder · PR & Communication',
       bio: 'Raya brings deep expertise in public relations and strategic communication, having led media strategies and brand narratives for global and regional brands across the MENA region. Her focus lies in message development, media visibility and building meaningful connections between brands and their audiences.',
     },
+    {
+      name: 'Sandrine Anid',
+      role: 'Co-founder · Design & Digital',
+      bio: 'Sandrine’s background spans international advertising and digital communication, where she has shaped meaningful visual identities and built online presence through websites and social media. Her strength lies in blending art direction, design, illustration and thoughtful digital experience.',
+    },
   ],
-  moreLabel: 'More about Sandrine and Raya',
+  moreLabel: 'More about Raya & Sandrine',
   closeLabel: 'Close',
   closing: {
     highlight: 'Together, we combine design and communication.',

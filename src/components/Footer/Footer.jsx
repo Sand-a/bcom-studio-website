@@ -14,7 +14,18 @@ function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <img src={logoWhite} alt="bcom Studio" className="footer__logo" width="240" height="104" />
+            {/* Logo smoothly scrolls back to the top of the page */}
+            <a
+              href="#top"
+              className="footer__logo-link"
+              aria-label="bcom Studio — back to top"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToTop();
+              }}
+            >
+              <img src={logoWhite} alt="" className="footer__logo" width="240" height="104" />
+            </a>
             <p className="footer__tagline">{siteInfo.tagline}</p>
           </div>
 
