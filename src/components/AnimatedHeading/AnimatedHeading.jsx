@@ -41,6 +41,7 @@ function AnimatedHeading({
   onMount = false,
   className = '',
   id,
+  ...rest
 }) {
   const MotionTag = motion[as];
   const trigger = onMount
@@ -86,6 +87,7 @@ function AnimatedHeading({
       variants={headingVariants}
       initial="hidden"
       {...trigger}
+      {...rest}
     >
       {lines.map((line, i) => (
         <span className="animated-heading__line" key={line}>

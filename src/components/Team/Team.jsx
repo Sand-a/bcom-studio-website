@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import AnimatedHeading from '../AnimatedHeading/AnimatedHeading';
 import Reveal from '../Reveal/Reveal';
 import { teamData } from '../../datas/homeData';
@@ -98,48 +98,49 @@ function Team() {
         </div>
       </div>
 
-      {/* Founders' biographies and closing statement, collapsed by default */}
-      <AnimatePresence initial={false} onExitComplete={handleCollapsed}>
-        {isOpen && (
-          <motion.div
-            id={PANEL_ID}
-            ref={panelRef}
-            className="team__panel"
-            role="region"
-            aria-label={teamData.moreLabel}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.7, ease: EASE }}
+      {/* Founders' biographies and closing statement, collapsed by default.
+          The panel always stays in the page (collapsed to zero height and
+          made inert while closed) so search engines can read the bios. */}
+      <motion.div
+        id={PANEL_ID}
+        ref={panelRef}
+        className="team__panel"
+        role="region"
+        aria-label={teamData.moreLabel}
+        inert={!isOpen}
+        initial={false}
+        animate={isOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={{ duration: 0.7, ease: EASE }}
+        onAnimationComplete={() => {
+          if (!isOpen) handleCollapsed();
+        }}
+      >
+        <div className="container team__panel-inner">
+          <div className="team__content">
+            {teamData.founders.map((founder) => (
+              <article className="team__founder" key={founder.name}>
+                <h3 className="team__name">{founder.name}</h3>
+                <p className="team__role">{founder.role}</p>
+                <p className="team__bio">{founder.bio}</p>
+              </article>
+            ))}
+          </div>
+
+          <p className="team__closing">
+            <strong>{teamData.closing.highlight}</strong>
+            {teamData.closing.text}
+          </p>
+
+          <button
+            type="button"
+            className="team__link team__link--close"
+            aria-controls={PANEL_ID}
+            onClick={close}
           >
-            <div className="container team__panel-inner">
-              <div className="team__content">
-                {teamData.founders.map((founder) => (
-                  <article className="team__founder" key={founder.name}>
-                    <h3 className="team__name">{founder.name}</h3>
-                    <p className="team__role">{founder.role}</p>
-                    <p className="team__bio">{founder.bio}</p>
-                  </article>
-                ))}
-              </div>
-
-              <p className="team__closing">
-                <strong>{teamData.closing.highlight}</strong>
-                {teamData.closing.text}
-              </p>
-
-              <button
-                type="button"
-                className="team__link team__link--close"
-                aria-controls={PANEL_ID}
-                onClick={close}
-              >
-                {teamData.closeLabel}
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {teamData.closeLabel}
+          </button>
+        </div>
+      </motion.div>
     </section>
   );
 }

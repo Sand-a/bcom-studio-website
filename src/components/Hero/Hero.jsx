@@ -56,14 +56,18 @@ function Hero() {
           className="hero__title"
           onMount
         />
-        {/* change title cut in mobile */}
+        {/* change title cut in mobile.
+            Only one real <h1> in the page source for search engines; this
+            mobile/tablet version is announced as a level-1 heading instead */}
         <AnimatedHeading
-  as="h1"
-  lines={['From', 'idea to', 'brand.']}
-  highlight="brand."
-  className="hero__title hero__title--mobile"
-  onMount
-/>
+          as="p"
+          role="heading"
+          aria-level="1"
+          lines={['From', 'idea to', 'brand.']}
+          highlight="brand."
+          className="hero__title hero__title--mobile"
+          onMount
+        />
 
         <div className="hero__bottom">
           <motion.div

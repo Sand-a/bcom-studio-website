@@ -24,7 +24,7 @@ function Footer() {
                 scrollToTop();
               }}
             >
-              <img src={logoWhite} alt="bcom-logo" className="footer__logo" width="240" height="104" />
+              <img src={logoWhite} alt="bcom Studio logo" className="footer__logo" width="240" height="104" />
             </a>
             <p className="footer__tagline">{siteInfo.tagline}</p>
           </div>

@@ -69,9 +69,9 @@
   }
 }
 
-/* Desktop: email 26px */
+/* Desktop: email 22px */
 @media (min-width: 1024px) and (orientation: landscape) {
   .contact__email {
-    font-size: 1.625rem;
+    font-size: 1.375rem;
   }
 }

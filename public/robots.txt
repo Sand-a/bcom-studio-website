@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.bcom-studio.com/sitemap.xml
+Sitemap: https://bcom-studio.com/sitemap.xml

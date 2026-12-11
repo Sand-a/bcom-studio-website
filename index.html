@@ -5,76 +5,160 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Primary SEO -->
-    <title>bcom Studio | Branding &amp; Communication Studio in London</title>
+    <title>bcom Studio | Branding, Web Design &amp; PR Agency in London</title>
     <meta
       name="description"
-      content="bcom Studio is a London-based branding and communication studio founded by Sandrine Anid and Raya Nasr. Brand strategy, identity, websites, PR and social media under one strategy."
+      content="bcom Studio is a London creative studio by Sandrine Anid and Raya Nasr: branding, web and digital design, PR and communications for founders and startups."
     />
-    <link rel="canonical" href="https://www.bcom-studio.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://bcom-studio.com/" />
+    <meta name="author" content="bcom Studio" />
     <meta name="theme-color" content="#00101A" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
 
-    <!-- Open Graph -->
+    <!-- Open Graph (social sharing) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="bcom Studio" />
     <meta property="og:locale" content="en_GB" />
-    <meta property="og:url" content="https://www.bcom-studio.com/" />
-    <meta property="og:title" content="bcom Studio | Branding &amp; Communication Studio in London" />
+    <meta property="og:url" content="https://bcom-studio.com/" />
+    <meta property="og:title" content="bcom Studio | Branding, Web Design &amp; PR Agency in London" />
     <meta
       property="og:description"
-      content="From idea to brand. Branding, websites, PR and social media under one strategy — a London-based boutique studio."
+      content="From idea to brand. A London creative studio founded by Sandrine Anid and Raya Nasr: branding, websites, PR and social media under one strategy."
     />
     <!-- Square preview image (works well in WhatsApp and other chat apps) -->
-    <meta property="og:image" content="https://www.bcom-studio.com/og-image-square.jpg" />
+    <meta property="og:image" content="https://bcom-studio.com/og-image-square.jpg" />
+    <meta property="og:image:secure_url" content="https://bcom-studio.com/og-image-square.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="1200" />
-    <meta property="og:image:alt" content="Raya Nasr and Sandrine Anid, founders of bcom Studio, in a sunlit London living room" />
+    <meta
+      property="og:image:alt"
+      content="Raya Nasr and Sandrine Anid, co-founders of bcom Studio, in a sunlit London living room"
+    />
 
-    <!-- Twitter -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="bcom Studio | Branding &amp; Communication Studio in London" />
+    <meta name="twitter:title" content="bcom Studio | Branding, Web Design &amp; PR Agency in London" />
     <meta
       name="twitter:description"
-      content="From idea to brand. Branding, websites, PR and social media under one strategy."
+      content="From idea to brand. Branding, websites, PR and social media under one strategy, by Sandrine Anid and Raya Nasr."
     />
-    <meta name="twitter:image" content="https://www.bcom-studio.com/og-image-square.jpg" />
+    <meta name="twitter:image" content="https://bcom-studio.com/og-image-square.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Raya Nasr and Sandrine Anid, co-founders of bcom Studio, in a sunlit London living room"
+    />
 
     <!-- Fonts (self-hosted) -->
     <link rel="preload" href="/fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/fonts/Satoshi-Variable.ttf" as="font" type="font/ttf" crossorigin />
 
-    <!-- Structured data -->
+    <!-- Structured data: the studio, the website, the home page and both founders -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "bcom Studio",
-        "description": "London-based branding and communication studio: brand strategy, visual identity, websites, PR and social media.",
-        "url": "https://www.bcom-studio.com/",
-        "email": "hello@bcom-studio.com",
-        "image": "https://www.bcom-studio.com/og-image-square.jpg",
-        "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
-        "founder": [
-          { "@type": "Person", "name": "Sandrine Anid" },
-          { "@type": "Person", "name": "Raya Nasr" }
-        ],
-        "sameAs": [
-          "https://www.instagram.com/bcom__studio",
-          "https://linkedin.com/company/bcom-studio"
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://bcom-studio.com/#organization",
+            "name": "bcom Studio",
+            "alternateName": ["BCOM Studio", "bcom", "bcom-studio"],
+            "url": "https://bcom-studio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://bcom-studio.com/logo.png",
+              "width": 512,
+              "height": 222
+            },
+            "image": "https://bcom-studio.com/og-image-square.jpg",
+            "description": "London-based branding and communication studio founded by Sandrine Anid and Raya Nasr, offering brand strategy, visual identity, web and digital design, PR and social media.",
+            "slogan": "From idea to brand.",
+            "email": "hello@bcom-studio.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "London",
+              "addressCountry": "GB"
+            },
+            "areaServed": [
+              { "@type": "City", "name": "London" },
+              { "@type": "Country", "name": "United Kingdom" }
+            ],
+            "knowsAbout": [
+              "Branding",
+              "Brand strategy",
+              "Visual identity",
+              "Web design",
+              "Digital design",
+              "Public relations",
+              "Communications",
+              "Social media"
+            ],
+            "founder": [
+              { "@id": "https://bcom-studio.com/#sandrine-anid" },
+              { "@id": "https://bcom-studio.com/#raya-nasr" }
+            ],
+            "employee": [
+              { "@id": "https://bcom-studio.com/#sandrine-anid" },
+              { "@id": "https://bcom-studio.com/#raya-nasr" }
+            ],
+            "sameAs": [
+              "https://www.instagram.com/bcom__studio",
+              "https://www.linkedin.com/company/bcom-studio"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://bcom-studio.com/#sandrine-anid",
+            "name": "Sandrine Anid",
+            "jobTitle": "Co-founder, Design & Digital",
+            "description": "Co-founder of bcom Studio in London, specialising in art direction, branding, design, illustration and digital experience.",
+            "image": "https://bcom-studio.com/og-image-square.jpg",
+            "worksFor": { "@id": "https://bcom-studio.com/#organization" },
+            "knowsAbout": ["Art direction", "Branding", "Graphic design", "Illustration", "Web design", "Social media"],
+            "url": "https://bcom-studio.com/#team",
+            "sameAs": ["https://www.sandrineanid.com/"]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://bcom-studio.com/#raya-nasr",
+            "name": "Raya Nasr",
+            "jobTitle": "Co-founder, PR & Communication",
+            "description": "Co-founder of bcom Studio in London, specialising in public relations, strategic communication, media strategy and brand narratives.",
+            "image": "https://bcom-studio.com/og-image-square.jpg",
+            "worksFor": { "@id": "https://bcom-studio.com/#organization" },
+            "knowsAbout": ["Public relations", "Strategic communication", "Media relations", "Brand storytelling"],
+            "url": "https://bcom-studio.com/#team"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://bcom-studio.com/#website",
+            "url": "https://bcom-studio.com/",
+            "name": "bcom Studio",
+            "inLanguage": "en-GB",
+            "publisher": { "@id": "https://bcom-studio.com/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://bcom-studio.com/#webpage",
+            "url": "https://bcom-studio.com/",
+            "name": "bcom Studio | Branding, Web Design & PR Agency in London",
+            "inLanguage": "en-GB",
+            "isPartOf": { "@id": "https://bcom-studio.com/#website" },
+            "about": { "@id": "https://bcom-studio.com/#organization" },
+            "mentions": [
+              { "@id": "https://bcom-studio.com/#sandrine-anid" },
+              { "@id": "https://bcom-studio.com/#raya-nasr" }
+            ],
+            "primaryImageOfPage": "https://bcom-studio.com/og-image-square.jpg"
+          }
         ]
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <h1>bcom Studio — From idea to brand.</h1>
-      <p>
-        A London-based boutique branding &amp; communication studio. Branding, websites, PR and
-        social media under one strategy. Contact: hello@bcom-studio.com
-      </p>
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

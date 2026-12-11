@@ -42,7 +42,7 @@ export const teamData = {
   story:
     'We bring over 15 years of experience in design, branding and communication, shaped by our multicultural backgrounds and years of living in various countries. This allows us to understand different perspectives, move easily across cultures and connect in a genuine way.',
   image: {
-    alt: 'Sandrine Anid and Raya Nasr, co-founders of bcom Studio, in a sunlit London living room',
+    alt: 'Raya Nasr and Sandrine Anid, co-founders of the London branding and communication studio bcom Studio, in a sunlit living room',
   },
   founders: [
     {

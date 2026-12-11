@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import Icon from '../Icon/Icon';
 import './ServiceItem.css';
 
@@ -21,7 +21,7 @@ function ServiceItem({ service, index, isOpen, onToggle }) {
           aria-controls={panelId}
           onClick={onToggle}
         >
-          <span className="service-item__number">{number}</span>
+          <span className="service-item__number" aria-hidden="true">{number}</span>
           <span className="service-item__name">{service.name}</span>
           <span className="service-item__icon" aria-hidden="true">
             <Icon name="plus" />
@@ -29,30 +29,28 @@ function ServiceItem({ service, index, isOpen, onToggle }) {
         </button>
       </h3>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id={panelId}
-            role="region"
-            aria-labelledby={triggerId}
-            className="service-item__panel"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            <div className="service-item__content">
-              <p className="service-item__tagline">{service.tagline}</p>
-              <p className="service-item__description">{service.description}</p>
-              <ul className="service-item__tags" aria-label={`${service.name} services`}>
-                {service.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always in the page so search engines can read every service;
+          collapsed to zero height and made inert while closed */}
+      <motion.div
+        id={panelId}
+        role="region"
+        aria-labelledby={triggerId}
+        className="service-item__panel"
+        inert={!isOpen}
+        initial={false}
+        animate={isOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={{ duration: 0.6, ease: EASE }}
+      >
+        <div className="service-item__content">
+          <p className="service-item__tagline">{service.tagline}</p>
+          <p className="service-item__description">{service.description}</p>
+          <ul className="service-item__tags" aria-label={`${service.name} services`}>
+            {service.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
     </div>
   );
 }

@@ -13,15 +13,16 @@ function setMeta(attribute, key, content) {
 }
 
 /**
- * Sets a unique title, description, canonical URL and Open Graph tags per page.
+ * Sets a unique title, description, robots rule, canonical URL and Open Graph tags per page.
  * Usage: usePageMeta(pageMeta.home)
  */
-export function usePageMeta({ title, description, path = '/' }) {
+export function usePageMeta({ title, description, path = '/', robots = 'index, follow' }) {
   useEffect(() => {
     const url = `${siteInfo.url}${path}`;
 
     document.title = title;
     setMeta('name', 'description', description);
+    setMeta('name', 'robots', robots);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', url);
@@ -30,5 +31,5 @@ export function usePageMeta({ title, description, path = '/' }) {
 
     const canonical = document.head.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', url);
-  }, [title, description, path]);
+  }, [title, description, path, robots]);
 }
