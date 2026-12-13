@@ -31,7 +31,8 @@ const markerVariants = {
  * - lines: array of strings, one per line
  * - highlight: optional word that gets a lime marker
  * - accentLast: colors the last line in lime
- * - onMount: animate immediately (for the hero) instead of on scroll
+ * - onMount: animate immediately (for the hero) instead of on scroll.
+ *   This reveal is pure CSS, so it starts before the JavaScript has loaded.
  */
 function AnimatedHeading({
   as = 'h2',
@@ -43,10 +44,17 @@ function AnimatedHeading({
   id,
   ...rest
 }) {
-  const MotionTag = motion[as];
-  const trigger = onMount
-    ? { animate: 'visible' }
-    : { whileInView: 'visible', viewport: { once: true, amount: 0.4 } };
+  const Tag = onMount ? as : motion[as];
+  const Span = onMount ? 'span' : motion.span;
+  const animation = (variants, i) => (onMount ? {} : { variants, custom: i });
+  const reveal = onMount
+    ? {}
+    : {
+        variants: headingVariants,
+        initial: 'hidden',
+        whileInView: 'visible',
+        viewport: { once: true, amount: 0.4 },
+      };
 
   // A full stop at the end of a line gets its own span, so CSS can hide it on desktop
   const withStop = (text) =>
@@ -67,10 +75,9 @@ function AnimatedHeading({
       <>
         {before}
         <span className="animated-heading__highlight">
-          <motion.span
+          <Span
             className="animated-heading__marker"
-            custom={i}
-            variants={markerVariants}
+            {...animation(markerVariants, i)}
             aria-hidden="true"
           />
           <span className="animated-heading__highlight-text">{withStop(highlight)}</span>
@@ -81,29 +88,26 @@ function AnimatedHeading({
   };
 
   return (
-    <MotionTag
+    <Tag
       id={id}
-      className={`heading animated-heading ${className}`.trim()}
-      variants={headingVariants}
-      initial="hidden"
-      {...trigger}
+      className={`heading animated-heading ${onMount ? 'animated-heading--on-mount' : ''} ${className}`.trim()}
+      {...reveal}
       {...rest}
     >
       {lines.map((line, i) => (
         <span className="animated-heading__line" key={line}>
-          <motion.span
+          <Span
             className={`animated-heading__inner ${
               accentLast && i === lines.length - 1 ? 'text-lime' : ''
             }`.trim()}
-            custom={i}
-            variants={lineVariants}
+            {...animation(lineVariants, i)}
           >
             {renderLine(line, i)}
-          </motion.span>
+          </Span>
           {/* Space keeps words separate for screen readers and search engines */}{' '}
         </span>
       ))}
-    </MotionTag>
+    </Tag>
   );
 }
 

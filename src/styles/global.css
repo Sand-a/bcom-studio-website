@@ -7,7 +7,7 @@
 /* ---------- Fonts (self-hosted in /public/fonts) ---------- */
 @font-face {
   font-family: 'Anton';
-  src: url('/fonts/Anton-Regular.ttf') format('truetype');
+  src: url('/fonts/Anton-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -15,7 +15,7 @@
 
 @font-face {
   font-family: 'Satoshi';
-  src: url('/fonts/Satoshi-Variable.ttf') format('truetype');
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;
@@ -23,7 +23,7 @@
 
 @font-face {
   font-family: 'Satoshi';
-  src: url('/fonts/Satoshi-VariableItalic.ttf') format('truetype');
+  src: url('/fonts/Satoshi-VariableItalic.woff2') format('woff2');
   font-weight: 300 900;
   font-style: italic;
   font-display: swap;

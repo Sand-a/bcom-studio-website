@@ -97,11 +97,6 @@
   border-radius: 50%;
   background-color: var(--color-navy);
   color: var(--color-lime);
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-.hero__badge:hover {
-  transform: scale(1.06);
 }
 
 .hero__badge-text {
@@ -147,6 +142,63 @@
     width: 5.5rem;
   }
 }
+/* Entrance animations. In CSS so they start with the first paint instead of
+   waiting for the JavaScript. */
+.hero__media {
+  animation: hero-zoom-in 2.2s var(--ease-entrance) backwards;
+}
+
+.hero__intro {
+  animation: hero-rise 1s var(--ease-entrance) 0.6s backwards;
+}
+
+.hero__badge {
+  animation: hero-turn-in 1.2s var(--ease-entrance) 0.8s backwards;
+}
+
+@keyframes hero-zoom-in {
+  from {
+    opacity: 0;
+    scale: 1.15;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+
+@keyframes hero-turn-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -90deg;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: fade only, no movement */
+@media (prefers-reduced-motion: reduce) {
+  .hero__media {
+    animation: hero-fade 2.2s var(--ease-entrance) backwards !important;
+  }
+
+  .hero__intro {
+    animation: hero-fade 1s var(--ease-entrance) 0.6s backwards !important;
+  }
+
+  .hero__badge {
+    animation: hero-fade 1.2s var(--ease-entrance) 0.8s backwards !important;
+  }
+}
+
 /* change title cut in mobile */
 .hero__title--mobile {
   display: none;
