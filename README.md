@@ -1,4 +1,4 @@
-![bcom Studio — From idea to brand](./github-social-preview.png)
+![bcom Studio — From idea to brand](./readme-hero.png)
 
 # bcom Studio
 
